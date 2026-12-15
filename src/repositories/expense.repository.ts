@@ -3,8 +3,8 @@ import { db } from "./connection.js";
 import { expenses } from "./schema.js";
 import { eq } from "drizzle-orm";
 
-// CREATE: Add a new expense.
-export async function addExpense(
+// CREATE: Insert a new expense into the database.
+export async function createExpense(
   title: string,
   amount: number,
   category: string
@@ -15,20 +15,20 @@ export async function addExpense(
     .returning();
 }
 
-// READ: Get all expenses.
-export async function getExpenses() {
+// READ: Get all expenses from the database.
+export async function findAllExpenses() {
   return await db.select().from(expenses);
 }
 
-// READ: Get one expense by ID.
-export async function getExpenseById(id: number) {
+// READ: Get one expense using its ID.
+export async function findExpenseById(id: number) {
   return await db
     .select()
     .from(expenses)
     .where(eq(expenses.id, id));
 }
 
-// UPDATE: Update all expense details.
+// UPDATE: Update an expense using its ID.
 export async function updateExpense(
   id: number,
   title: string,
@@ -42,8 +42,8 @@ export async function updateExpense(
     .returning();
 }
 
-// DELETE: Remove an expense.
-export async function deleteExpense(id: number) {
+// DELETE: Remove an expense using its ID.
+export async function removeExpense(id: number) {
   return await db
     .delete(expenses)
     .where(eq(expenses.id, id))
