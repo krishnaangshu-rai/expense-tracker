@@ -9,7 +9,7 @@ import {
   deleteExpense as deleteExpenseService,
 } from "../services/expense.service.js";
 
-import { createExpenseSchema } from "../schemas/expense.schema.js";
+import { createExpenseSchema } from "../repositories/expense.schema.js";
 
 // GET: Fetch all expenses.
 export async function getAllExpenses(

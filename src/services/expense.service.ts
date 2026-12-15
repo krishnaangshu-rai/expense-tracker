@@ -7,7 +7,7 @@ import {
   removeExpense,
 } from "../repositories/expense.repository.js";
 
-import type { CreateExpenseInput } from "../schemas/expense.schema.js";
+import type { CreateExpenseInput } from "../repositories/expense.schema.js";
 
 // CREATE: Ask repository to save a new expense.
 export async function createExpense(data: CreateExpenseInput) {
