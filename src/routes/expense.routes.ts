@@ -1,5 +1,7 @@
 
 import { Router } from "express";
+import { validateBody } from "../middlewares/validate.middleware.js";
+import { createExpenseSchema } from "../repositories/expense.schema.js";
 
 import {
   getAllExpenses,
@@ -18,10 +20,18 @@ router.get("/", getAllExpenses);
 router.get("/:id", getExpenseById);
 
 // POST: Create expense.
-router.post("/", createExpense);
+router.post(
+  "/",
+  validateBody(createExpenseSchema),
+  createExpense
+);
 
-// PUT: Update expense.
-router.put("/:id", updateExpense);
+// PUT: Validate expense data before updating.
+router.put(
+  "/:id",
+  validateBody(createExpenseSchema),
+  updateExpense
+);
 
 // DELETE: Remove expense.
 router.delete("/:id", deleteExpense);

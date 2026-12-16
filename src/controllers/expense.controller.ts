@@ -1,6 +1,7 @@
 
 import type { Request, Response } from "express";
 
+
 import {
   createExpense as createExpenseService,
   getAllExpenses as getAllExpensesService,
@@ -53,26 +54,17 @@ export async function getExpenseById(
   }
 }
 
+
 // POST: Create a new expense.
 export async function createExpense(
   req: Request,
   res: Response
 ): Promise<void> {
-  // Validate incoming request data using Zod.
-  const validation = createExpenseSchema.safeParse(req.body);
-
-  if (!validation.success) {
-    res.status(400).json({
-      message: "Invalid expense data",
-      errors: validation.error.issues,
-    });
-    return;
-  }
-
   try {
-    // Send validated data to the Service.
-    const expense = await createExpenseService(validation.data);
+    // Request body is already validated by the middleware.
+    const expense = await createExpenseService(req.body);
 
+    // Return the newly created expense.
     res.status(201).json(expense);
   } catch (error) {
     console.error(error);
@@ -87,25 +79,17 @@ export async function updateExpense(
 ): Promise<void> {
   const id = Number(req.params.id);
 
+  // Check whether the expense ID is valid.
   if (!Number.isInteger(id) || id <= 0) {
     res.status(400).json({ message: "Invalid expense ID" });
     return;
   }
 
-  // Validate updated expense data using Zod.
-  const validation = createExpenseSchema.safeParse(req.body);
-
-  if (!validation.success) {
-    res.status(400).json({
-      message: "Invalid expense data",
-      errors: validation.error.issues,
-    });
-    return;
-  }
-
   try {
-    const expense = await updateExpenseService(id, validation.data);
+    // Request body is already validated by the middleware.
+    const expense = await updateExpenseService(id, req.body);
 
+    // Check whether the expense exists.
     if (expense === null) {
       res.status(404).json({ message: "Expense not found" });
       return;
