@@ -1,0 +1,1 @@
+ALTER TABLE "expenses" ADD COLUMN "expense_date" date DEFAULT now() NOT NULL;

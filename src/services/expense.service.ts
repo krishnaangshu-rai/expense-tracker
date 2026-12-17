@@ -14,7 +14,8 @@ export async function createExpense(data: CreateExpenseInput) {
   return await createExpenseRecord(
     data.title,
     data.amount,
-    data.category
+    data.category,
+    data.expenseDate
   );
 }
 
@@ -43,7 +44,8 @@ export async function updateExpense(
     id,
     data.title,
     data.amount,
-    data.category
+    data.category,
+    data.expenseDate
   );
 
   if (result.length === 0) {

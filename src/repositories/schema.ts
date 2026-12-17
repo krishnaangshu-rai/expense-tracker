@@ -5,6 +5,7 @@ import {
   varchar,
   integer,
   timestamp,
+  date,
 } from "drizzle-orm/pg-core";
 
 // Create expenses table
@@ -18,10 +19,12 @@ export const expenses = pgTable("expenses", {
   // Expense amount in rupees
   amount: integer("amount").notNull(),
 
-  // Expense category (Food, Travel, Shopping, etc.)
+  // Expense category
   category: varchar("category", { length: 100 }).notNull(),
 
-  // Date when the expense was created
+  // Date selected by the user
+  expenseDate: date("expense_date").notNull().defaultNow(),
+
+  // Actual database record creation date
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
-

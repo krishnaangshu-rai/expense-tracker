@@ -11,6 +11,9 @@ export const createExpenseSchema = z.object({
 
   // Category must be a non-empty string.
   category: z.string().trim().min(1),
+
+  // Expense date must be in YYYY-MM-DD format.
+  expenseDate: z.iso.date(),
 });
 
 // Generate TypeScript type from the Zod schema.

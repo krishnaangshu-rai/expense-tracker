@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/index.js"
-  },
+  "dev": "concurrently \"tsx watch src/server.ts\" \"pnpm --dir frontend dev\"",
+  "build": "tsc",
+  "start": "node dist/index.js"
+},
   "type": "module",
   "keywords": [],
   "author": "",
@@ -23,6 +23,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "concurrently": "^10.1.0",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"

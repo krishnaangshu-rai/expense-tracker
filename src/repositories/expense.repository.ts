@@ -7,11 +7,12 @@ import { eq } from "drizzle-orm";
 export async function createExpense(
   title: string,
   amount: number,
-  category: string
+  category: string,
+  expenseDate: string
 ) {
   return await db
     .insert(expenses)
-    .values({ title, amount, category })
+    .values({ title, amount, category, expenseDate })
     .returning();
 }
 
@@ -33,11 +34,12 @@ export async function updateExpense(
   id: number,
   title: string,
   amount: number,
-  category: string
+  category: string,
+  expenseDate: string
 ) {
   return await db
     .update(expenses)
-    .set({ title, amount, category })
+    .set({ title, amount, category, expenseDate })
     .where(eq(expenses.id, id))
     .returning();
 }

@@ -1,21 +1,15 @@
 
 /// <reference types="node" />
 
-// Load environment variables from .env
 import "dotenv/config";
-
-// Import process directly from Node.js
 import process from "node:process";
-
-// Import Drizzle configuration helper
 import { defineConfig } from "drizzle-kit";
 
-// Drizzle Kit configuration
 export default defineConfig({
-  // Location of our database schema
-  schema: "./src/db/schema.ts",
+  // Correct location of our database schema
+  schema: "./src/repositories/schema.ts",
 
-  // Folder for generated migration files
+  // Generated migration files
   out: "./drizzle",
 
   // Database type
